@@ -14,6 +14,11 @@
 | 项目结构重构设计 | specs | [project-refactor-design.md](specs/project-refactor-design.md) |
 | 文档产出分级判定（Doc-Tier Gate） | specs | [文档产出分级判定.md](specs/文档产出分级判定.md) |
 
+## 知识库策展
+| 文档 | 象限 | 文件 |
+| :--- | :--- | :--- |
+| knowledge-curator 设计 | specs | [knowledge-curator-design.md](specs/knowledge-curator-design.md) |
+
 ## 需求文档
 | 文档 | 象限 | 文件 |
 | :--- | :--- | :--- |

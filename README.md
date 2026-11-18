@@ -4,20 +4,25 @@
 
 ## 技能列表
 
-| 技能 | 描述 |
-|------|------|
-| `xy-feat` | 端到端功能开发工作流（需求澄清 → 方案设计 → 规划分解 → TDD/VDD 执行 → 验证 → 审查收尾 → 指南与合规整理），优先调用 superpowers，未安装时降级为内联流程；另整合 ponytail 可选增强（不可用时跳过） |
-| `docs-layout-quadrant` | 文档五维布局（reqs / specs / plan / tracking / guide）与产出分级（L0/L1/L2 Doc-Tier Gate），以 aidocs/ 专属目录规整 AI 过程文档，支持旧版 docs/ 自动迁移、弹性降级与规则文件注入 |
-| `lean-docs` | 文档瘦身与检索治理：归档过期 plan/tracking、特性群 SSOT 聚合、精简活文档流水账、紧凑 INDEX 索引、多 AI 工具检索阻断，降低 Token 消耗 |
-| `doc-craftsman` | 结构化文档内容契约与接口文档原子化：One API One File 原子文件 + Hub-and-Spoke 三级索引（域总索引、模块子索引、原子文件）与共享约定下沉，支持编写接口契约、架构规范、业务需求、操作指南，目录级扫描诊断并批量拆解混杂多主题的巨石文档（诊断清单经确认后强制落盘执行）、自愈相对路径链接 |
-| `self-check-trinity` | 强制在交付代码前执行 lint → typecheck → test 三道质量检查 |
-| `uniapp-wechat-scaffold` | 基于 UniApp + Vue 3 + TypeScript + Pinia + uv-ui 的微信小程序脚手架生成器 |
-| `audit-vue-biz-component` | 审计基于 Element Plus 二次封装的 Vue3 B端业务组件（四维评分报告，只读不改码） |
-| `unified-api-response` | 强制所有 JSON API 返回统一的 `{ code, message, data }` 响应结构 |
-| `api-name-drift-defense` | 防御第三方库版本升级导致的 API 重命名/移除问题 |
-| `health-probe-discipline` | 服务探针端点（health/readiness/liveness）规范约束，支持 Node/Java/Python 多技术栈 |
-| `z-paging-best-practices` | z-paging 分页组件的最佳实践指南，包含下拉刷新、上滑加载及布局防踩坑指南 |
-| `code-search-discipline` | 代码搜索纪律：grep 必须限定目录级 path 或 include 文件类型过滤器（禁止裸搜 src/ 根）、绕开 node_modules/uni_modules/static 等风险目录、大型源码优先 codegraph 语义探索（grep 仅做定位行号等窄查询） |
+当前共 **13 个技能**：
+
+| 技能 | 当前版本 | 描述 |
+|------|:---:|------|
+| `xy-feat` | v6.1.0 | 端到端功能开发工作流（档位判定 → 需求澄清 → 方案设计 → 规划分解 → TDD/VDD 执行 → 验证 → 审查 → 指南与合规整理 → 交付集成），优先调用 superpowers，未安装时降级为内联流程；另整合 ponytail 可选增强（不可用时跳过） |
+| `docs-layout-quadrant` | v3.5.0 | 文档五维布局（reqs / specs / plan / tracking / guide）与产出分级（L0/L1/L2 Doc-Tier Gate），以 aidocs/ 专属目录规整 AI 过程文档，支持旧版 docs/ 自动迁移、弹性降级与规则文件注入 |
+| `doc-craftsman` | v1.1.2 | 结构化文档内容契约与接口文档原子化：One API One File 原子文件 + Hub-and-Spoke 三级索引（域总索引、模块子索引、原子文件）与共享约定下沉，支持编写接口契约、架构规范、业务需求、操作指南，目录级扫描诊断并批量拆解混杂多主题的巨石文档（诊断清单经确认后强制落盘执行）、自愈相对路径链接 |
+| `lean-docs` | v1.4.3 | 文档瘦身与检索治理：归档过期 plan/tracking、特性群 SSOT 聚合、精简活文档流水账、紧凑 INDEX 索引、多 AI 工具检索阻断，降低 Token 消耗 |
+| `knowledge-curator` | v1.1.0 | 知识库策展：从对话中提炼**跨项目可复用**的结论、决策、踩坑与术语，写入独立于任何仓库的纯 Markdown 知识库（两级索引 + `## History` 演化），不绑定 Obsidian、不依赖 git、不产生对话流水账 |
+| `self-check-trinity` | v1.1.0 | 强制在交付代码前依次评估并执行 lint → typecheck → test，按通过/失败/环境阻塞/不适用四态出证 |
+| `uniapp-wechat-scaffold` | v1.0.2 | 基于 UniApp + Vue 3 + TypeScript + Pinia + uv-ui 的微信小程序脚手架生成器 |
+| `audit-vue-biz-component` | v1.2.0 | 审计基于 Element Plus 二次封装的 Vue3 B端业务组件（四维评分报告，只读不改码） |
+| `unified-api-response` | v1.1.3 | 强制所有 JSON API 返回统一的 `{ code, message, data }` 响应结构 |
+| `api-name-drift-defense` | v1.1.2 | 防御第三方库版本升级导致的 API 重命名/移除/签名变更问题 |
+| `health-probe-discipline` | v1.1.3 | 服务探针端点（health/readiness/liveness）规范约束，覆盖 Node / Java / Python 多技术栈 |
+| `z-paging-best-practices` | v1.0.3 | z-paging 分页组件的最佳实践指南（fixed 模式 + slot 插槽布局、下拉刷新、上滑加载及布局防踩坑） |
+| `code-search-discipline` | v1.2.0 | 代码搜索纪律：codegraph 可用时优先语义探索，否则降级受限搜索；grep 必须限定目录级 path 或 include 文件类型过滤器（禁止裸搜 `src/` 根）、绕开 node_modules/uni_modules/static 等风险目录 |
+
+> 版本号以各技能 `SKILL.md` 的 frontmatter `version` 为唯一来源；升级技能时同步更新本表。
 
 ## 文档技能组（四技能协同）
 
@@ -32,6 +37,18 @@
 
 **路由速查**：端到端开发功能 → `xy-feat`；文档放哪 / 要不要写文档 / 生命周期归档 → `docs-layout-quadrant`；文档内容怎么写 / 拆巨石 / 接口文档索引 → `doc-craftsman`；文档太啰嗦 / 堆积 / 降 Token → `lean-docs`。
 
+### 与 knowledge-curator 的边界
+
+`knowledge-curator` 与上述四技能**不是替代关系**，而是管理不同作用域的文档：
+
+| 维度 | 文档技能组（四个） | `knowledge-curator` |
+|------|------|------|
+| 作用范围 | 当前项目仓库内的 `aidocs/` | 独立于任何仓库的个人知识库（`kb_root`） |
+| 内容性质 | 项目交付物：需求、设计、计划、追踪、指南 | 跨会话、跨项目复用的结论 / 决策 / 踩坑 / 术语 |
+| 写入时机 | 开发过程中由 `xy-feat` 调度 | 用户主动要求沉淀，或会话收尾时询问 |
+
+**分流规则**：只对当前项目成立的事实留在 `aidocs/`；换个项目、换个人仍然成立的结论才进知识库。对话发生在采用五维规范的项目里时，项目专属事实优先写 `aidocs/`。
+
 ## 目录结构
 
 ```
@@ -41,40 +58,67 @@
 │   ├── reqs/                      # 需求文档 [按需-决策树]（中长周期，验收后冻结保留）
 │   ├── specs/                     # 设计规范 [核心资产]（长周期，契约防腐）
 │   │   ├── 任务边界自律守则.md
-│   │   ├── 技能审计报告-深度综合版.md
 │   │   ├── 文档产出分级判定.md
+│   │   ├── knowledge-curator-design.md
+│   │   ├── 技能审计报告-深度综合版.md
 │   │   └── ...
 │   ├── plan/                      # 执行计划 [L2 全量档落盘]（短周期，脚手架）
 │   ├── tracking/                  # 进度跟踪 [L2 全量档落盘/多Agent强制]（超短周期，脚手架）
-│   └── guide/                     # 使用指南 [核心资产/按需]（长周期，团队资产）
-│       ├── AI规则与技能统一编写规范.md
-│       ├── superpowers.md
-│       └── ...
-├── skills/                        # 技能容器目录
-│   ├── xy-feat/                   # 功能开发工作流 (v5.7.0)
-│   ├── uniapp-wechat-scaffold/    # UniApp 脚手架
-│   ├── audit-vue-biz-component/   # Vue3 B端业务组件审计
-│   ├── self-check-trinity/        # 三合一质量检查
-│   ├── unified-api-response/      # 统一 API 响应
-│   ├── api-name-drift-defense/    # API 漂移防御
-│   ├── docs-layout-quadrant/      # 文档五维布局 (v3.4.0)
-│   ├── lean-docs/                 # 文档瘦身与检索治理 (v1.4.1)
-│   ├── doc-craftsman/             # 结构化文档契约与接口文档原子化 (v1.1.0)
-│   ├── health-probe-discipline/   # 探针规范
-│   ├── z-paging-best-practices/   # z-paging 分页最佳实践
-│   └── code-search-discipline/    # 代码搜索纪律
-├── superpowers-main/              # superpowers 技能集源码副本（xy-feat 优先调用链来源）
+│   ├── guide/                     # 使用指南 [核心资产/按需]（长周期，团队资产）
+│   │   ├── AI规则与技能统一编写规范.md
+│   │   ├── 知识库策展使用指南.md
+│   │   ├── superpowers.md
+│   │   └── ...
+│   └── .archive/                  # 统一归档目录（历史版本、已完成计划、废弃文档）
+├── skills/                        # 技能容器目录（每个技能一个子目录，核心为 SKILL.md）
+│   ├── xy-feat/
+│   ├── docs-layout-quadrant/
+│   ├── doc-craftsman/
+│   ├── lean-docs/
+│   ├── knowledge-curator/
+│   ├── self-check-trinity/
+│   ├── uniapp-wechat-scaffold/
+│   ├── audit-vue-biz-component/
+│   ├── unified-api-response/
+│   ├── api-name-drift-defense/
+│   ├── health-probe-discipline/
+│   ├── z-paging-best-practices/
+│   └── code-search-discipline/
+├── superpowers-main/              # superpowers 技能集源码副本（xy-feat 优先调用链来源，不纳入版本控制）
 ├── README.md
 ├── CLAUDE.md
 └── AGENTS.md
 ```
+
+## 安装与使用
+
+技能目录自带 `SKILL.md`，不需要构建产物。按所用工具把**技能子目录**挂到对应位置：
+
+| AI 工具 | 挂载位置 | 说明 |
+|------|------|------|
+| opencode | `~/.config/opencode/skills/skills/` | 克隆本仓库后，将 `skills/<name>/` 整个目录复制或软链到 `~/.config/opencode/skills/skills/<name>/`；内置技能系统自动加载 |
+| Claude Code | 项目 `CLAUDE.md` | 在 `CLAUDE.md` 中写引导语：*"若用户指令匹配 `/<skill-name>`，通过 Read 工具读取 `skills/<name>/SKILL.md` 并遵循其工作流。"* |
+| Codex / 其他 | 项目 `AGENTS.md` | 同上，写引导语指向 `skills/<name>/SKILL.md` |
+| Cursor / Windsurf | `.cursorrules` / `.windsurfrules` | 将技能的核心规则部分复制并追加到规则文件 |
+
+> **生效机制**：修改或新增技能后，正在运行的会话不会自动感知变更——opencode 需重启编辑器或新建会话，Claude Code 需重启会话，Cursor 需 `Reload Window`。
+>
+> `CLAUDE.md`、`AGENTS.md`、`superpowers-main/` 在当前 `.gitignore` 中，不会随仓库分发；跨机器使用时需自行保留或重新生成。
 
 ## 开发
 
 所有技能严格遵循 `aidocs/guide/AI规则与技能统一编写规范.md`，每个 `SKILL.md` 必须包含：
 
 - **🎯 触发条件** — 何时激活
-- **⚙️ 依赖环境** — 所需工具
-- **📖 核心工作流** — 执行步骤
-- **⛔ 行为护栏** — 安全约束
-- **📝 模板与范例** — 代码参考
+- **⚙️ 依赖与先决条件** — 所需工具、版本依赖与降级路径
+- **📖 标准工作流** — 分阶段执行步骤与阶段出口
+- **⛔ 行为护栏** — 安全约束（≤ 8 条）
+- **📝 模板与范例** — `<Bad>` / `<Good>` 代码参考
+
+同时应满足：正文 ≤ 500 行、`description` 同时回答 WHAT + TRIGGER + SKIP、`references/evals.md` 维护触发评测集（≥3 应触发 + ≥2 不应触发）。
+
+编写细节、渐进式披露拆分模式、技能组合纪律与发布前检查清单见 [AI 规则与技能统一编写规范](aidocs/guide/AI规则与技能统一编写规范.md)；仓库内有哪些文档、各自处于哪个象限，见 [aidocs/INDEX.md](aidocs/INDEX.md)。
+
+## 许可与来源
+
+`skills/` 下的技能为本仓库自维护技能；`superpowers-main/` 是第三方 superpowers 技能集（Jesse Vincent，MIT License）的源码副本，其许可以该目录下的 `LICENSE` 为准。

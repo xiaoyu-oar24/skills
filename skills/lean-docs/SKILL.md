@@ -1,7 +1,7 @@
 ---
 name: "lean-docs"
-description: "文档体系瘦身与检索治理技能：归档过期的 plan/tracking、精简活文档冗余流水账、多子特性交付完成后的特性群 SSOT 聚合（提炼唯一架构规范与操作指南并归档散碎 design/guide）、重构紧凑版 INDEX.md 索引，并在各 AI 工具的忽略配置中阻断检索噪音，极致降低 Token 消耗。TRIGGER when: 用户输入 /lean-docs、提及精简文档/文档瘦身/降低文档 Token 消耗/收敛已完成的计划与追踪堆积/多子特性交付完成需聚合文档为单一真理源。SKIP: 新建功能或进行中的需求开发（按项目常规流程处理，仅显式 /xy-feat 才启动该工作流）；仅做五维结构归类、命名校验、规则文件注入（用 docs-layout-quadrant）；多主题/多接口混杂的巨石文档拆解（用 doc-craftsman，本技能只做内容冗余精炼）。"
-version: "1.4.2"
+description: "文档体系瘦身与检索治理技能：归档过期的 plan/tracking、精简活文档冗余流水账、多子特性交付完成后的特性群 SSOT 聚合（提炼唯一架构规范与操作指南并归档散碎 design/guide）、重构紧凑版 INDEX.md 索引，并在各 AI 工具的忽略配置中阻断检索噪音，极致降低 Token 消耗。TRIGGER when: 用户输入 /lean-docs、提及精简文档/文档瘦身/降低文档 Token 消耗/收敛已完成的计划与追踪堆积/多子特性交付完成需聚合文档为单一真理源。SKIP: 新建功能或进行中的需求开发（按项目常规流程处理，仅显式 /xy-feat 才启动该工作流）；仅做五维结构归类、命名校验、规则文件注入（用 docs-layout-quadrant）；多主题/多接口混杂的巨石文档拆解（用 doc-craftsman，本技能只做内容冗余精炼）；跨会话跨项目的经验沉淀到独立个人知识库（用 knowledge-curator）。"
+version: "1.4.3"
 author: "xiaoyu"
 ---
 
@@ -21,6 +21,7 @@ author: "xiaoyu"
   - 正在进行中的业务功能开发任务：按项目常规流程处理，不因本技能 SKIP 而自动激活 `xy-feat`；仅用户显式输入 `/xy-feat` 时进入该工作流（阶段 0 调用档位判定）。
   - 仅做五维结构归类、命名规范校验、规则文件注入（应使用 `docs-layout-quadrant`）
   - **多主题/多接口混杂的巨石文档拆解**（应使用 `doc-craftsman`：本技能只处理内容冗余精炼，不处理结构混杂拆解）
+  - **跨会话/跨项目的知识沉淀、知识库笔记的合并与归档**（应使用 `knowledge-curator`：那是独立于仓库的个人知识库，本技能只管 `aidocs/` 瘦身，不对其做聚合）
   - 对代码源码或配置文件的直接修改
 
 ## ⚙️ 依赖与先决条件
@@ -222,6 +223,8 @@ author: "xiaoyu"
 
 ## 📜 版本变更历史 (Changelog)
 
+- **v1.4.3** (2026-11-18):
+  - **补全与 `knowledge-curator` 的分流边界**：SKIP 新增"跨会话/跨项目的知识沉淀、知识库笔记合并与归档 → `knowledge-curator`"，明确本技能只治理 `aidocs/`，不聚合独立个人知识库；description 同步补该 SKIP 条款。
 - **v1.4.1** (2026-09-02):
   - **版本依赖升级**：`docs-layout-quadrant ≥ v3.1.0` 升至 `≥ v3.3.0`——阶段 3 的「SSOT 接口细节不复制」规则依赖其阶段 2.5 对 `specs/接口文档/` 子体系的放行。
   - **索引模板格式对齐**：`<Good>` 示例的 INDEX 表格列统一为 `docs-layout-quadrant` 阶段 4 的「文档 / 象限 / 文件」格式，归档小节名对齐为「📦 归档文档」，消除两技能 INDEX 格式双标准。

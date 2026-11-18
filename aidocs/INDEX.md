@@ -18,6 +18,7 @@
 | 文档 | 象限 | 文件 |
 | :--- | :--- | :--- |
 | knowledge-curator 设计 | specs | [knowledge-curator-design.md](specs/knowledge-curator-design.md) |
+| knowledge-curator 使用指南 | guide | [知识库策展使用指南.md](guide/知识库策展使用指南.md) |
 
 ## 需求文档
 | 文档 | 象限 | 文件 |
@@ -33,6 +34,7 @@
 | 文档 | 象限 | 文件 |
 | :--- | :--- | :--- |
 | AI 规则与技能统一编写规范 | guide | [AI规则与技能统一编写规范.md](guide/AI规则与技能统一编写规范.md) |
+| 知识库策展使用指南（knowledge-curator） | guide | [知识库策展使用指南.md](guide/知识库策展使用指南.md) |
 | Superpowers 技能速查 | guide | [superpowers.md](guide/superpowers.md) |
 | 四象限协作协议 | guide | [四象限协作协议.md](guide/四象限协作协议.md) |
 | lean-docs 特性群治理标准 | guide | [lean-docs特性群治理标准.md](guide/lean-docs特性群治理标准.md) |

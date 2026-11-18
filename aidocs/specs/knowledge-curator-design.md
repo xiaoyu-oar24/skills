@@ -1,5 +1,5 @@
 ---
-status: draft
+status: delivered
 tier: L1
 domain: 知识库策展
 updated_at: 2026-11-18
@@ -9,6 +9,7 @@ source_workflow: xy-feat
 # knowledge-curator 设计
 
 > 一句话：新增一个可移植 Markdown 知识库策展技能，从对话中提炼可复用结论，写入独立知识库，供任意 AI 与人类读取。
+> 使用说明见 [`知识库策展使用指南`](../guide/知识库策展使用指南.md)；状态说明：设计已随 v1.1.0 交付（`delivered`），真实知识库首次试跑仍未执行，见 §12。
 
 ## 1. 背景与目标
 

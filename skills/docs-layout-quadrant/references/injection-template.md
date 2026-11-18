@@ -1,9 +1,9 @@
 # 注入内容模板（阶段 7 专用）
 
-> 本文件是 `docs-layout-quadrant` 阶段 7 的注入内容模板，**仅在执行阶段 7 注入时读取**，平时无需加载。注入时将模板原样写入目标规则文件，仅将 `start` 标记行中的版本号刷新为当前技能 version 的主.次版本号（如 `3.4.0` → `v3.4`）。
+> 本文件是 `docs-layout-quadrant` 阶段 7 的注入内容模板，**仅在执行阶段 7 注入时读取**，平时无需加载。注入时将模板原样写入目标规则文件，仅将 `start` 标记行中的版本号刷新为当前技能 version 的主.次版本号（如 `3.5.0` → `v3.5`）。
 
 ````markdown
-<!-- docs-layout-quadrant:start (v3.4) -->
+<!-- docs-layout-quadrant:start (v3.5) -->
 ## 📁 aidocs/ 目录结构
 
 本项目采用五维文档布局，由 `docs-layout-quadrant` 技能维护。AI 过程文档统一存放在 `aidocs/` 专属目录，与 `docs/`（文档站/产品文档等其他用途）隔离。AI 助手在读取/创建/修改文档时请遵循此结构。
@@ -41,5 +41,8 @@
 ### 与 docs/ 的边界
 - `docs/` 若存在，归项目自由使用（文档站、产品文档等），本布局不管理、不移动其中内容
 - 旧版五维 `docs/` 由 `docs-layout-quadrant` 技能的自动迁移规则（阶段 0）一次性迁移至 `aidocs/`
+
+### 与个人知识库的边界
+- 跨会话、跨项目可复用的结论/决策/踩坑/术语归 `knowledge-curator` 管理的独立知识库（`kb_root`），不写入 `aidocs/`；只对当前项目成立的事实留在 `aidocs/`
 <!-- docs-layout-quadrant:end -->
 ````

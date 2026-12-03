@@ -1,13 +1,13 @@
 ---
 name: self-check-trinity
 description: "交付代码变更前依次评估 lint、typecheck、test 的适用性，执行适用检查并记录通过、失败、环境阻塞或不适用及依据。TRIGGER when: 完成功能开发、修复 Bug、准备提交或发起 PR、被要求验证/自检/交付/收尾。SKIP: 仅修改文档、注释或 README，不涉及运行时代码。"
-version: "1.1.0"
+version: "1.1.1"
 author: xiaoyu
 ---
 
 # self-check-trinity
 
-> **生命周期阶段**：稳定
+> **生命周期阶段**：生效
 
 ## 🎯 触发条件
 

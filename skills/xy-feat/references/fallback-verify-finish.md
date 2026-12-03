@@ -30,7 +30,7 @@ NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 
 4. 满足 `self-check-trinity` 出口（至少一项通过，其余均通过或有依据的不适用）后，以“适用检查通过”进入后续流程：
    - L1 档更新 specs 的 `## Execution State` 节，写入验证命令、证据路径和当前状态。
-   - L2 档同步 tracking 状态为“验证通过、待审查”，不提前设置 `delivered`。
+   - L2 档同步 tracking 状态为“验证通过、待审查”，不提前标记为最终交付完成或归档（收尾状态留到阶段 6 统一处理）。
    - 随后进入阶段 5（代码审查）。
 
 ---

@@ -1,10 +1,12 @@
 ---
 name: audit-vue-biz-component
 description: "审计基于 Element Plus 二次封装的 Vue3 B端业务组件。TRIGGER when: 用户显式指定组件文件或目录路径并要求审计、审查、review 该组件。SKIP: 未指定组件路径；指定路径但非 Vue3/非 Element Plus 二次封装组件；全仓范围审计（用 ponytail-audit）；代码审查收尾（用 requesting-code-review）。"
-version: "1.2.0"
+version: "1.2.1"
 ---
 
 # Vue3 B端业务组件审计规范
+
+> **生命周期阶段**：生效
 
 ## 🎯 触发条件
 - **激活**：用户明确指定**组件路径**（文件或目录），并请求"审计 / 审查 / review"该组件

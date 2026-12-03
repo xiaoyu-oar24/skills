@@ -1,13 +1,13 @@
 ---
 name: z-paging-best-practices
 description: "z-paging 分页组件的最佳实践指南，强制使用 fixed 模式 + slot 插槽布局。TRIGGER when: 用户需要在 uni-app 项目中新建分页列表页面、实现下拉刷新/上滑加载、或排查 z-paging 相关布局问题（如导航栏遮挡、底部按钮越界）。SKIP: 非 uni-app 项目，或页面不涉及分页列表。"
-version: "1.0.3"
+version: "1.0.4"
 author: xiaoyu
 ---
 
 # z-paging-best-practices
 
-> **生命周期阶段**：稳定
+> **生命周期阶段**：生效
 > **底层机制**：z-paging 维护内部 scroll-view，通过 `@query` 回调自动计算 `pageNo` 和 `pageSize`。获取数据后调用 `paging.value.completeByTotal(list, total)` 或 `paging.value.complete(list)` 告知组件。默认开启 `fixed` 模式，`position: fixed; top: 0; bottom: 0` 铺满屏幕，内部使用 flex 纵向布局。
 
 ## 🎯 触发条件

@@ -8,19 +8,19 @@
 
 | 技能 | 当前版本 | 描述 |
 |------|:---:|------|
-| `xy-feat` | v6.1.0 | 端到端功能开发工作流（档位判定 → 需求澄清 → 方案设计 → 规划分解 → TDD/VDD 执行 → 验证 → 审查 → 指南与合规整理 → 交付集成），优先调用 superpowers，未安装时降级为内联流程；另整合 ponytail 可选增强（不可用时跳过） |
-| `docs-layout-quadrant` | v3.5.0 | 文档五维布局（reqs / specs / plan / tracking / guide）与产出分级（L0/L1/L2 Doc-Tier Gate），以 aidocs/ 专属目录规整 AI 过程文档，支持旧版 docs/ 自动迁移、弹性降级与规则文件注入 |
-| `doc-craftsman` | v1.1.2 | 结构化文档内容契约与接口文档原子化：One API One File 原子文件 + Hub-and-Spoke 三级索引（域总索引、模块子索引、原子文件）与共享约定下沉，支持编写接口契约、架构规范、业务需求、操作指南，目录级扫描诊断并批量拆解混杂多主题的巨石文档（诊断清单经确认后强制落盘执行）、自愈相对路径链接 |
-| `lean-docs` | v1.4.3 | 文档瘦身与检索治理：归档过期 plan/tracking、特性群 SSOT 聚合、精简活文档流水账、紧凑 INDEX 索引、多 AI 工具检索阻断，降低 Token 消耗 |
-| `knowledge-curator` | v1.1.0 | 知识库策展：从对话中提炼**跨项目可复用**的结论、决策、踩坑与术语，写入独立于任何仓库的纯 Markdown 知识库（两级索引 + `## History` 演化），不绑定 Obsidian、不依赖 git、不产生对话流水账 |
-| `self-check-trinity` | v1.1.0 | 强制在交付代码前依次评估并执行 lint → typecheck → test，按通过/失败/环境阻塞/不适用四态出证 |
-| `uniapp-wechat-scaffold` | v1.0.2 | 基于 UniApp + Vue 3 + TypeScript + Pinia + uv-ui 的微信小程序脚手架生成器 |
-| `audit-vue-biz-component` | v1.2.0 | 审计基于 Element Plus 二次封装的 Vue3 B端业务组件（四维评分报告，只读不改码） |
-| `unified-api-response` | v1.1.3 | 强制所有 JSON API 返回统一的 `{ code, message, data }` 响应结构 |
-| `api-name-drift-defense` | v1.1.2 | 防御第三方库版本升级导致的 API 重命名/移除/签名变更问题 |
-| `health-probe-discipline` | v1.1.3 | 服务探针端点（health/readiness/liveness）规范约束，覆盖 Node / Java / Python 多技术栈 |
-| `z-paging-best-practices` | v1.0.3 | z-paging 分页组件的最佳实践指南（fixed 模式 + slot 插槽布局、下拉刷新、上滑加载及布局防踩坑） |
-| `code-search-discipline` | v1.2.0 | 代码搜索纪律：codegraph 可用时优先语义探索，否则降级受限搜索；grep 必须限定目录级 path 或 include 文件类型过滤器（禁止裸搜 `src/` 根）、绕开 node_modules/uni_modules/static 等风险目录 |
+| `xy-feat` | v6.1.1 | 端到端功能开发工作流（档位判定 → 需求澄清 → 方案设计 → 规划分解 → TDD/VDD 执行 → 验证 → 审查 → 指南与合规整理 → 交付集成），优先调用 superpowers，未安装时降级为内联流程；另整合 ponytail 可选增强（不可用时跳过） |
+| `docs-layout-quadrant` | v3.7.0 | 文档五维布局（reqs / specs / plan / tracking / guide）与产出分级（L0/L1/L2 Doc-Tier Gate），以 aidocs/ 专属目录规整 AI 过程文档，支持旧版 docs/ 自动迁移、`specs/接口文档/` 与 `specs/决策记录/` 子体系放行、全仓中文三值状态（草稿/生效/归档）与规则文件注入 |
+| `doc-craftsman` | v1.3.0 | 结构化文档内容契约与接口文档原子化：One API One File 原子文件 + Hub-and-Spoke 三级索引（域总索引、模块子索引、原子文件）与共享约定下沉，支持编写接口契约、架构规范、业务需求、操作指南与 `specs/决策记录/` 原子 ADR（两级导航），目录级扫描诊断并批量拆解混杂多主题的巨石文档（单主题长文按结构放行不拆）、自愈相对路径链接 |
+| `lean-docs` | v1.6.0 | 文档瘦身与检索治理：归档过期 plan/tracking、特性群 SSOT 聚合、精简活文档流水账（豁免 append-only 的 `specs/决策记录/`）、单主题长文结构校验不转拆、紧凑 INDEX 索引、多 AI 工具检索阻断，降低 Token 消耗 |
+| `knowledge-curator` | v1.3.0 | 知识库策展：从对话中提炼**跨项目可复用**的结论、决策、踩坑与术语，写入独立于任何仓库的纯 Markdown 知识库（两级索引 + 任务类型与新增/更新/不动两层判定 + 长文结构放行 + `## History` 演化），不绑定 Obsidian、不依赖 git、不产生对话流水账 |
+| `self-check-trinity` | v1.1.1 | 强制在交付代码前依次评估并执行 lint → typecheck → test，按通过/失败/环境阻塞/不适用四态出证 |
+| `uniapp-wechat-scaffold` | v1.0.3 | 基于 UniApp + Vue 3 + TypeScript + Pinia + uv-ui 的微信小程序脚手架生成器 |
+| `audit-vue-biz-component` | v1.2.1 | 审计基于 Element Plus 二次封装的 Vue3 B端业务组件（四维评分报告，只读不改码） |
+| `unified-api-response` | v1.1.4 | 强制所有 JSON API 返回统一的 `{ code, message, data }` 响应结构 |
+| `api-name-drift-defense` | v1.1.3 | 防御第三方库版本升级导致的 API 重命名/移除/签名变更问题 |
+| `health-probe-discipline` | v1.1.4 | 服务探针端点（health/readiness/liveness）规范约束，覆盖 Node / Java / Python 多技术栈 |
+| `z-paging-best-practices` | v1.0.4 | z-paging 分页组件的最佳实践指南（fixed 模式 + slot 插槽布局、下拉刷新、上滑加载及布局防踩坑） |
+| `code-search-discipline` | v1.2.1 | 代码搜索纪律：codegraph 可用时优先语义探索，否则降级受限搜索；grep 必须限定目录级 path 或 include 文件类型过滤器（禁止裸搜 `src/` 根）、绕开 node_modules/uni_modules/static 等风险目录 |
 
 > 版本号以各技能 `SKILL.md` 的 frontmatter `version` 为唯一来源；升级技能时同步更新本表。
 
@@ -31,9 +31,9 @@
 | 技能 | 分工 | 职责 |
 |------|------|------|
 | `xy-feat` | 工作流入口 | 端到端功能开发全流程；阶段 6 指南产出与文档合规整理时调用 `docs-layout-quadrant`，并按需调用 `doc-craftsman` 拆分接口契约 |
-| `docs-layout-quadrant` | 五维骨架 | 目录结构、档位判定（Doc-Tier Gate L0/L1/L2）、生命周期归档、`aidocs/INDEX.md` 全局索引、规则文件标记块注入；放行 `specs/接口文档/` 子体系 |
-| `doc-craftsman` | 内容契约 | 单篇结构化文档编写（接口契约七节结构）、巨石文档原子化拆解（含目录级扫描诊断）、接口文档三级索引与共享约定下沉；遵循五维骨架不重复实现 |
-| `lean-docs` | 治理收敛 | 冗余流水账精炼、特性群 SSOT 聚合、INDEX 紧凑化、检索噪音阻断；结构混杂拆解让位 `doc-craftsman` |
+| `docs-layout-quadrant` | 五维骨架 | 目录结构、档位判定（Doc-Tier Gate L0/L1/L2）、生命周期归档、`aidocs/INDEX.md` 全局索引、规则文件标记块注入；放行 `specs/接口文档/` 与 `specs/决策记录/`（append-only）子体系 |
+| `doc-craftsman` | 内容契约 | 单篇结构化文档编写（接口契约七节结构、原子 ADR 六节结构）、巨石文档原子化拆解（含目录级扫描诊断，单主题长文按结构放行不拆）、接口文档三级索引与决策记录两级导航；遵循五维骨架不重复实现 |
+| `lean-docs` | 治理收敛 | 冗余流水账精炼（豁免 append-only 的 `specs/决策记录/`）、特性群 SSOT 聚合、INDEX 紧凑化、检索噪音阻断；结构混杂拆解让位 `doc-craftsman`（单主题长文不转拆） |
 
 **路由速查**：端到端开发功能 → `xy-feat`；文档放哪 / 要不要写文档 / 生命周期归档 → `docs-layout-quadrant`；文档内容怎么写 / 拆巨石 / 接口文档索引 → `doc-craftsman`；文档太啰嗦 / 堆积 / 降 Token → `lean-docs`。
 
@@ -57,6 +57,7 @@
 │   ├── INDEX.md                   # 知识索引导航
 │   ├── reqs/                      # 需求文档 [按需-决策树]（中长周期，验收后冻结保留）
 │   ├── specs/                     # 设计规范 [核心资产]（长周期，契约防腐）
+│   │   ├── 决策记录/               # 原子 ADR 与索引（append-only，不参与瘦身归档）
 │   │   ├── 任务边界自律守则.md
 │   │   ├── 文档产出分级判定.md
 │   │   ├── knowledge-curator-design.md
@@ -66,6 +67,7 @@
 │   ├── tracking/                  # 进度跟踪 [L2 全量档落盘/多Agent强制]（超短周期，脚手架）
 │   ├── guide/                     # 使用指南 [核心资产/按需]（长周期，团队资产）
 │   │   ├── AI规则与技能统一编写规范.md
+│   │   ├── 术语与值集表.md
 │   │   ├── 知识库策展使用指南.md
 │   │   ├── superpowers.md
 │   │   └── ...

@@ -53,7 +53,7 @@
 ### 1.4 撰写设计文档
 
 - 仅 L1/L2 将设计写入 `aidocs/specs/<功能名>-design.md`；L0 不创建 specs。
-- 文件 H1 前添加 Agent-Friendly 最小头（`status`、`tier`、领域名、更新日期、`source_workflow: xy-feat`）；状态如实记录：仅设计确已获批时为 `approved`，未单独批准的设计保留 `draft`，执行权限另记授权来源，不伪造审批。
+- 文件 H1 前添加 Agent-Friendly 最小头（`status`、`tier`、领域名、更新日期、`source_workflow: xy-feat`）；状态如实记录：仅设计确已获批时为 `生效`，未单独批准的设计保留 `草稿`，执行权限另记授权来源，不伪造审批。
 - **reqs/ 内联降级要求**：若经决策树判定（如纯技术重构/优化）跳过独立 `aidocs/reqs/` 需求文档，必须在 `aidocs/specs/<功能名>-design.md` 的头部包含【`## 1. 需求背景与改造目标`】章节，明确背景与问题定义。
 - 文档应包含：需求背景与改造目标（降级时必填）、方案选择理由、架构设计、接口定义、数据模型、测试策略。
 

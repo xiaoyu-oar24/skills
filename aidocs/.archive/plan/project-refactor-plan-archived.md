@@ -1,3 +1,8 @@
+---
+status: 归档
+updated_at: 2026-12-03
+---
+
 # AI Skills 集合库项目结构重构执行计划
 
 > ⚠️ **注**：本文中的 `unicv` 已于 2026-07-22 重命名为 `uniapp-wechat-scaffold`。

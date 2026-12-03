@@ -1,9 +1,9 @@
 # 注入内容模板（阶段 7 专用）
 
-> 本文件是 `docs-layout-quadrant` 阶段 7 的注入内容模板，**仅在执行阶段 7 注入时读取**，平时无需加载。注入时将模板原样写入目标规则文件，仅将 `start` 标记行中的版本号刷新为当前技能 version 的主.次版本号（如 `3.5.0` → `v3.5`）。
+> 本文件是 `docs-layout-quadrant` 阶段 7 的注入内容模板，**仅在执行阶段 7 注入时读取**，平时无需加载。注入时将模板原样写入目标规则文件，仅将 `start` 标记行中的版本号刷新为当前技能 version 的主.次版本号（如 `3.7.0` → `v3.7`）。
 
 ````markdown
-<!-- docs-layout-quadrant:start (v3.5) -->
+<!-- docs-layout-quadrant:start (v3.7) -->
 ## 📁 aidocs/ 目录结构
 
 本项目采用五维文档布局，由 `docs-layout-quadrant` 技能维护。AI 过程文档统一存放在 `aidocs/` 专属目录，与 `docs/`（文档站/产品文档等其他用途）隔离。AI 助手在读取/创建/修改文档时请遵循此结构。
@@ -32,11 +32,19 @@
 
 ### Agent-Friendly 文档头
 - 新建功能文档必须在 H1 前携带最小 YAML frontmatter：`status`、`tier`、`domain`、`updated_at`；有来源时加 `source_workflow`
-- `status` 使用 `draft / approved / delivered / archived`；归档后必须显式更新为 `archived`
+- `status` **全仓只用三值**：`草稿` / `生效` / `归档`（禁止 `draft`/`approved`/`delivered`/`稳定`）；`归档` 的文档必须移入 `aidocs/.archive/{象限}/`（决策 ADR 原地保留）
+- 存量文档不再惰性补齐：新文档缺失即判失败，存量按技能 `references/migration-status.md` 一次性补齐
 - `INDEX.md` 必须校验相对链接有效，且覆盖五个象限的全部非归档功能文档
 
 ### 接口文档子体系（可选）
 - `aidocs/specs/接口文档/{domain}/` 存放原子接口契约与模块子索引，由 `doc-craftsman` 维护三级索引；全局 `INDEX.md` 只列「接口文档」域入口一行，原子文件允许元信息表头（以项目接口文档规范为准）
+
+### 决策记录子体系（规格：specs/决策记录/）
+- 目录：`README.md`（写入判据与结构）、`INDEX.md`（编号/主题/日期/状态/一句话结论）、原子文件 `ADR-####-中文主题.md`
+- **何时写**：存在被否掉的替代方案、或引入了新约束、或半年后可能被重提（命中任一即写）；纯机械改动不写
+- **写入方式**：一条决策一个文件，新建后在 `决策记录/INDEX.md` 顶部登记一行；全局 `INDEX.md` 只列域级入口一行
+- **append-only**：不删除、不改写已生效结论；结论被推翻时新增 ADR，旧条目标 `status: 归档`（原地保留）并互链
+- **边界**：`specs/` 其他文档写"系统现在是什么"，ADR 写"某次为什么选 A 不选 B"；跨项目通用结论归 `knowledge-curator`，不写在这里
 
 ### 与 docs/ 的边界
 - `docs/` 若存在，归项目自由使用（文档站、产品文档等），本布局不管理、不移动其中内容

@@ -1,3 +1,10 @@
+---
+status: 生效
+tier: L1
+domain: 文档治理
+updated_at: 2026-12-03
+---
+
 # lean-docs 特性群治理与单一真理源（SSOT）聚合标准
 
 > **文档标识**：`aidocs/guide/lean-docs特性群治理标准.md`

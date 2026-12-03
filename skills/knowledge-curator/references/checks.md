@@ -17,7 +17,7 @@ index="$kb/知识/$dom/INDEX.md"
 
 新写笔记使用平铺 YAML：`type`、`status`、`updated_at` 为单行标量，`description` 使用非空双引号字符串（内部双引号用 `\"`，不得仅为空白）。可选字段也限单行；既有笔记使用更复杂 YAML 时，使用已具备的 YAML 解析工具验证，无法解析则报告阻塞，不改写其格式来绕过校验。
 
-`type` 与 `status` 的值**必须是中文枚举**（`笔记`/`决策`/`术语`、`草稿`/`稳定`/`归档`），英文 `note`/`decision`/`glossary`/`draft`/`stable`/`archived` 判为失败。历史英文枚举在本次变更中一并迁移，不保留双写。
+`type` 与 `status` 的值**必须是中文枚举**（`笔记`/`决策`/`术语`、`草稿`/`生效`/`归档`）。已有笔记的英文 `type` 在本次变更中迁移。旧 `status` 按 [库状态迁移](migrate-status.md) 核对笔记、索引和库规则。
 
 新写文件链接使用标准内联形式 `[说明](相对路径.md)`，可带 `#锚点`；文件名不含空格、括号、换行。已有复杂链接需逐项用文件工具解析验证，不把下方命令未覆盖的语法当作成功。带锚点时这里只验证文件存在，锚点是否存在需另行核对；不能据此声称锚点有效。
 
@@ -74,7 +74,7 @@ $0=="---" { closed=1; exit }
   value=scalar(raw)
   count[key]++
   if (key=="type" && value!="笔记" && value!="决策" && value!="术语") bad("type（取值须为 笔记/决策/术语）")
-  if (key=="status" && value!="草稿" && value!="稳定" && value!="归档") bad("status（取值须为 草稿/稳定/归档）")
+  if (key=="status" && value!="草稿" && value!="生效" && value!="归档") bad("status（取值须为 草稿/生效/归档）")
   if (key=="updated_at" && !valid_date(value)) bad("updated_at")
   if (key=="description" && (raw !~ /^"([^"\\]|\\.)+"[[:space:]]*$/ || trim(value)=="")) bad("description")
 }
@@ -88,7 +88,7 @@ END {
 
 ## 3. 活跃笔记的链接、索引与行数
 
-验证所有内联 Markdown 目标（包括 `.md#章节`），要求正文链接本域 `INDEX.md`，域索引恰好登记本笔记一次。支持注释描述、标题与文件名使用不同写法，不依赖正文包含文件名。查重仍使用阶段 2 的语义判断。
+验证所有内联 Markdown 目标（包括 `.md#章节`），要求正文链接本域 `INDEX.md`，域索引恰好登记本笔记一次。长文目录按 [taxonomy.md](taxonomy.md)「长度与结构」核对。既有笔记若使用表格等其他目录格式，按同一契约逐项核对并记录手工结果。查重仍使用阶段 2 的语义判断。
 
 ```bash
 check_links_and_index() {
@@ -128,10 +128,80 @@ check_links_and_index() {
     index($0,target) { count++ }
     END { if (count!=1) { print FILENAME ": 笔记登记须恰好一行"; exit 1 } }
   ' "$index" || return 1
-  lines=$(wc -l < "$f") || return 2
-  [ "$lines" -le 150 ] || { printf '%s\n' "$f: 超过 150 行"; return 1; }
 }
-check_links_and_index
+
+check_long_structure() {
+  awk '
+  NR==1 && $0=="---" { yaml=1; next }
+  yaml && $0=="---" { yaml=0; body_start=NR; next }
+  yaml { next }
+  {
+    line=$0
+    sub(/\r$/, "", line)
+    if (match(line, /^ ? ? ?(````*|~~~~*)/)) {
+      marker=substr(line, 1, RLENGTH)
+      sub(/^ +/, "", marker)
+      tail=substr(line, RLENGTH+1)
+      if (!fence) {
+        fence=length(marker)
+        fence_type=substr(marker, 1, 1)
+      } else if (substr(marker, 1, 1)==fence_type && length(marker)>=fence && tail ~ /^[[:space:]]*$/) {
+        fence=0
+      }
+      next
+    }
+    if (fence) next
+    if (NR-body_start<=10 && line ~ /^>[[:space:]]*\**(结论|定义)([[:space:]*：:]|$)/) has_answer=1
+    if (line ~ /^#{1,6}[[:space:]]/) in_toc=0
+    if (line ~ /^##[[:space:]]+/) {
+      title=line
+      sub(/^##[[:space:]]+/, "", title)
+      sub(/[[:space:]]+#+[[:space:]]*$/, "", title)
+      sub(/[[:space:]]+$/, "", title)
+      if (title=="目录") {
+        toc_count++
+        if (NR<=60) in_toc=1
+      } else {
+        headings[NR]=title
+      }
+      next
+    }
+    if (in_toc && NR<=60 && line ~ /^[[:space:]]*-[[:space:]]+.+[[:space:]]+·[[:space:]]+L[1-9][0-9]*[[:space:]]*$/) {
+      sub(/^[[:space:]]*-[[:space:]]+/, "", line)
+      number=line
+      sub(/^.*·[[:space:]]+L/, "", number)
+      sub(/[[:space:]]+·[[:space:]]+L[0-9]+[[:space:]]*$/, "", line)
+      if (line ~ /^\[[^]]+\]\(#[^)]+\)$/) {
+        sub(/^\[/, "", line)
+        sub(/\]\(#[^)]+\)$/, "", line)
+      }
+      if (number+0 in entries) duplicate=1
+      entries[number+0]=line
+      entry_count++
+    }
+  }
+  END {
+    if (NR<=150) exit 0
+    if (!has_answer) {
+      print FILENAME ": 长文须在正文前 10 行给出结论或定义"
+      exit 1
+    }
+    if (toc_count!=1 || !entry_count || duplicate) {
+      print FILENAME ": 长文须在文件前 60 行放置唯一的 ## 目录及有效条目"
+      exit 1
+    }
+    for (number in entries) {
+      if (!(number in headings) || entries[number]!=headings[number]) mismatch=1
+    }
+    for (number in headings) if (!(number in entries)) mismatch=1
+    if (mismatch) {
+      print FILENAME ": 长文目录须覆盖各二级章节，且标题和行号一致"
+      exit 1
+    }
+    if (NR>600) print FILENAME ": 提示：可考虑按章节拆为系列"
+  }' "$f"
+}
+check_links_and_index && check_long_structure
 ```
 
 正文内联代码、引用式链接、编码路径或更复杂围栏可能需要文件工具补充核对；不支持的语法不得仅凭本命令报告通过。索引新登记统一使用 `[说明](文件名.md)`，重定向 stub 从索引移除。
@@ -153,7 +223,7 @@ check_restate() {
 check_restate
 ```
 
-正文与 `description` 只是部分词重叠不算失败；这条检查拦的是整句复制。行数仍按上面的 `wc -l` 判定：≤150 行为硬上限，超过先合并同作业面或压掉复述，不删有效事实。
+正文与 `description` 只是部分词重叠时通过这项检查。长文的目录与章节位置按第 3 节核对，条目格式见 `taxonomy.md`「长度与结构」。
 
 ---
 

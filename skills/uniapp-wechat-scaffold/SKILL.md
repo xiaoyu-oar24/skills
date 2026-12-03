@@ -1,13 +1,13 @@
 ---
 name: uniapp-wechat-scaffold
 description: "生成基于 UniApp + Vue 3 + TypeScript + Pinia + uv-ui 的微信小程序项目脚手架。TRIGGER when: 用户要求'初始化前端项目'、'新建空白 uniapp 项目'、'创建一个微信小程序脚手架'或输入了 '/uniapp-wechat-scaffold' 时激活。SKIP: 用户正在讨论现有业务逻辑，或当前目录已存在完整的 uniapp 项目结构。"
-version: "1.0.2"
+version: "1.0.3"
 author: xiaoyu
 ---
 
 # uniapp-wechat-scaffold
 
-> **生命周期阶段**：稳定
+> **生命周期阶段**：生效
 > 基于 UniApp 3.0 + Vue 3.5 + TypeScript + Pinia + uv-ui 的微信小程序项目模版标准操作手册（SOP）。
 > 目标平台：微信小程序（mp-weixin），兼容 H5。
 >

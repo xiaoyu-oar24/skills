@@ -1,3 +1,10 @@
+---
+status: 生效
+tier: L1
+domain: 技能协作
+updated_at: 2026-12-03
+---
+
 ### brainstorming
 
 You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.

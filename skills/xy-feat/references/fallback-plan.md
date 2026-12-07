@@ -25,6 +25,13 @@
 **仅 L2 档**将规划结果写入 `aidocs/plan/<功能名>-plan.md`；L1 档随设计一次性呈现精简清单，不写入 plan/tracking 文件、不等待重复确认：
 
 ````markdown
+---
+status: 草稿
+tier: L2
+domain: [功能名]
+updated_at: YYYY-MM-DD
+---
+
 # [功能名] 实施计划
 
 > **目标：** [一句话描述]
@@ -58,9 +65,16 @@ test('具体行为描述', () => { ... });
 
 **L1 快照出口**：规划自审通过后，把任务状态和可查证的授权来源写入 `aidocs/specs/<功能名>-design.md` 的 `## Execution State` 节；后续每次任务完成或阶段切换同步刷新该节。
 
-**仅 L2 档**同步创建 `aidocs/tracking/<功能名>.md`，初始化所有任务卡片状态为 `⏳`；L1 档在对话内维护同一清单（状态标注 ⏳/🔄/✅），不落盘：
+**L2 实施前**独立创建 `aidocs/tracking/<功能名>.md` 并初始化任务状态。plan/tracking 携带最小 YAML 头，`status` 从 `草稿` 起，交付归档时置 `归档`。精简和并行卡片遵循 `docs-layout-quadrant` 阶段 2。L1 档在对话内维护清单（状态标注 ⏳/🔄/✅）：
 
 ```markdown
+---
+status: 草稿
+tier: L2
+domain: [功能名]
+updated_at: YYYY-MM-DD
+---
+
 # 状态总览
 创建日期：YYYY-MM-DD | 当前阶段：阶段 2 | 模式：TDD/VDD
 

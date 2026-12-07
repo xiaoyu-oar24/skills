@@ -1,7 +1,7 @@
 ---
 name: unified-api-response
 description: "强制所有 JSON API Handler 返回统一的 code-message-data 响应结构。TRIGGER when: 设计或审查 BFF / REST API、添加新的服务端路由处理器、发现已有 API 返回格式不一致、挂载全局错误兜底插件。SKIP: 流式响应或非 JSON 的 SSR HTML 路由。"
-version: "1.1.4"
+version: "1.1.5"
 author: xiaoyu
 ---
 
@@ -56,7 +56,7 @@ author: xiaoyu
 
 在完成修改后，必须进行本地验证以保证安全：
 1. 自动判定项目所用包管理器，执行对应的测试与检查指令确保通过。
-2. 若本地支持 `self-check-trinity` 技能，通过技能调用执行其全部质量闸门验证。若该技能不可用，则执行以下内联验证：
+2. 若本地支持 `self-check-trinity` 技能，通过技能调用执行其全部质量闸门验证；三项均不适用时按其替代验证出口执行并记录证据。若该技能不可用，则执行以下内联验证：
    - 运行项目对应的 lint 命令，确保无风格/语法错误
    - 运行类型/编译检查，确保无类型错误
    - 运行测试命令，确保无回归问题

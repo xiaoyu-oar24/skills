@@ -1,17 +1,19 @@
 # xy-feat 降级流程：阶段 3（TDD/VDD 执行）
 
-> 本文件仅在 superpowers 对应技能（`test-driven-development` / `systematic-debugging` / `dispatching-parallel-agents` / `subagent-driven-development`）不可用时按需读取，正文为完整内联替代流程。
+> 本文件仅在 superpowers 对应技能（`test-driven-development` / `systematic-debugging` / `dispatching-parallel-agents` / `subagent-driven-development`）不可用时按需读取。执行中发现新事实时，按技能正文阶段 3 的档位复核和授权规则处理。
 
 ## 3.1 执行原则与模式判定
 
 在开始编写具体代码前，先判定开发模式：
 
 ```
-前置判断：当前任务是否属于纯 UI/CSS 样式微调、配置文件 (Dockerfile, CI 脚本) 或无单测框架环境？
-├── 否 → 严格执行 TDD Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-│        （先写测试 → 看它失败 → 写最小实现 → 看它通过 → 重构）
-└── 是 → 自动切换为 VDD (Validation-Driven Development)
-         （RED 阶段运行静态检查 tsc/stylelint 或打印缺失修饰状态断言 → GREEN 阶段写入最小修改通过检查）
+前置判断（按序命中即止）：
+├── 纯 UI/CSS 样式微调、配置文件 (Dockerfile, CI 脚本) 或无单测框架环境？
+│   └── 是 → VDD (Validation-Driven Development)：RED 运行静态检查 tsc/stylelint 或打印缺失修饰状态断言，GREEN 写入最小修改通过检查
+├── 行为保持型重构（签名与对外行为不变）？
+│   └── 是 → 以既有测试全绿为基线，不要求新增失败测试；缺少覆盖时先补特征测试再重构
+└── 否 → 严格执行 TDD Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+         （先写测试 → 看它失败 → 写最小实现 → 看它通过 → 重构）
 ```
 
 ## 3.2 模式循环流程
@@ -20,7 +22,7 @@
 
 ```
 RED（红灯）：
-  1. 基于 plan 中定义的测试，编写一个最小测试用例
+  1. 基于阶段 1 的验收预期与当前档位的规划内容，编写一个最小测试用例
   2. 运行测试 → 必须 FAIL
   3. 确认失败原因是你预期的（如 "function not defined"），而非笔误
 
@@ -66,12 +68,10 @@ REFACTOR（重构）：
 ### 3.3.1 并行调度（含子代理并发安全禁令）
 
 当多个任务完全独立（编辑不同文件、无共享状态）时：
+- 按正文阶段 3 复核，在 L2 的独立追踪文件建好完整任务卡后再派发。
 - 使用子代理调度，在**同一条消息**中同时派发所有子代理。
 - 每个子代理获得具体任务范围与上下文，不继承主会话历史。
-- **🚨 核心并发安全禁令**：
-  - **禁止任何并行子代理直接使用 Edit 修改全局 `aidocs/tracking/<功能名>.md` 文件**（L2 档）或对话内任务清单（L1 档）。
-  - 子代理只需在其最终返回结果中包含 `Task N Complete (commit sha)`。
-  - 由**主编排代理**在接收并收齐所有并行子代理的结果后，集中批量更新 `aidocs/tracking/<功能名>.md`（L2）或对话内清单（L1），彻底消除竞态覆盖风险。
+- 子代理汇报 `Task N Complete` 和验证证据。主编排代理按正文阶段 3 逐项核对并更新追踪文件，已有提交时附 SHA。
 
 ### 3.3.2 子代理独立执行
 
@@ -88,11 +88,11 @@ REFACTOR（重构）：
 - **L1 档**：对话内状态变化后必须立即同步 `aidocs/specs/<功能名>-design.md` 的 `## Execution State` 节，确保会话中断后可恢复。
 - **L2 档**：主编排代理集中更新 tracking 文档；测试通过只记录“已验证、待审查”，待阶段 6 审查与文档收尾完成后，再按三值枚举将适用现行文档置为 `生效`、将已交付追踪文档归档并标记 `归档`。
 
-**按档位**：L2 档每确认完成一个任务卡片，主编排代理立即编辑 `aidocs/tracking/<功能名>.md` 中对应条目标记为 `✅`，并记录关键提交 hash；L1 档在对话内维护同一清单（仅状态变更，不落盘）；L0 档不追踪：
+按正文阶段 3 的实时追踪要求记录。L2 条目示例：
 
 ```markdown
 - ✅ [后端] Task 1: 创建 API 路由（commits abc123..def456，测试 5/5 通过）
-- ✅ [前端] Task 3: 样式调整（commits def456..ghi789，VDD 静态校验 PASS）
+- ✅ [前端] Task 3: 样式调整（VDD 实测：按钮计算颜色符合设计值）
 ```
 
 ## 3.5 遇到 Bug 或测试失败

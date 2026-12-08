@@ -42,7 +42,7 @@ author: "xiaoyu"
 ## ⚙️ 依赖与先决条件
 
 - **目录体系**：优先采用 `docs-layout-quadrant` 定义的 `aidocs/` 五维结构；接口契约存放于 **`aidocs/specs/接口文档/{domain}/`**。若项目使用传统 `docs/`，遵循其对应层级路径。
-- **版本对齐**：项目规范与分层索引使用 `docs-layout-quadrant ≥ v3.10.0` 阶段 2.5、4。旧项目已有布局按其索引链登记，结构升级交给布局技能。
+- **版本对齐**：项目规范与分层索引使用 `docs-layout-quadrant ≥ v3.11.0` 阶段 2、2.5、4。旧项目已有布局按其索引链登记，结构升级交给布局技能。
 - **降级声明**：`docs-layout-quadrant` 不可用时，frontmatter 按最小头 `status / tier / domain / updated_at` 内联执行；`lean-docs` 不可用时，结构混杂拆解仍由本技能执行（内容冗余精炼在无 lean-docs 时跳过并说明）。
 - **文件工具链**：支持 `Read`、`Write`、`Edit` 及文件搜索工具（限定目录范围，绕开构建产物/依赖目录）。
 - **版本控制**：Git 工作区正常，修改前后保持版本可追踪。

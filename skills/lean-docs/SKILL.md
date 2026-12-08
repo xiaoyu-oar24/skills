@@ -29,7 +29,7 @@ author: "xiaoyu"
 ## ⚙️ 依赖与先决条件
 
 - 项目存在 `aidocs/` 目录且遵循五维布局规范（若仍为旧版 `docs/`，先调用 `docs-layout-quadrant` 执行阶段 0 迁移）。
-- **版本对齐**：依赖 `docs-layout-quadrant ≥ v3.10.0` 提供项目规范归类、分层索引和归档校验。结构拆解与项目规范正文编写按需协作 `doc-craftsman ≥ v1.4.0`。
+- **版本对齐**：依赖 `docs-layout-quadrant ≥ v3.11.0` 提供项目规范归类、Spec/Guide 内容边界、分层索引和归档校验。结构拆解与项目规范正文编写按需协作 `doc-craftsman ≥ v1.4.0`。
 - **特性群治理标准**（可选参考）：聚合收敛场景下，优先遵循仓库内 `aidocs/guide/lean-docs特性群治理标准.md` 的四大收敛维度与 5 步 SOP（SSOT 提炼、归档、索引闭环）；若该文件不存在，按本技能阶段 3 的内联流程执行。
 - Git 版本控制正常工作（运行 `git --version` 确认，用于安全追踪与回滚）。
 - 运行环境假设为类 Unix 终端（支持 `git mv`、文件搜索工具）。
